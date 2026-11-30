@@ -27,4 +27,4 @@ if ($pelcomPngShell ?? false) {
     </div>
 </aside>
 <script src="/pelcom-analytics.js?v=2" defer></script>
-<script src="/ui-polish.js?v=20261130-footer" defer></script></body></html>
+<script src="/ui-polish.js?v=20261130-form" defer></script></body></html>

@@ -72,7 +72,7 @@ echo preg_replace('~<link\b(?=[^>]*\brel\s*=\s*(?:["\'](?:icon|shortcut icon|app
 <link rel="stylesheet" href="/info-theme.css?v=20261127">
 <?php endif; ?>
 <?php if ($pelcomPngShell): ?>
-<link rel="stylesheet" href="/pelcom-readable.css?v=20261127-gallery">
+<link rel="stylesheet" href="/pelcom-readable.css?v=20261130-cutouts">
 <?php if ($equipmentTheme): ?>
 <link rel="stylesheet" href="/pelcom-gallery-cutouts.css?v=20261127">
 <?php endif; ?>

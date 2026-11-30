@@ -12,13 +12,11 @@
   }
   document.querySelectorAll('.fab').forEach(function(fab,index){
    if(fab.classList.contains('pelcom-contact'))return;
-   if(!fab.querySelector('a[href^="tel:"]')&&header){var phone=header.querySelector('a[href^="tel:"]');if(phone){var call=phone.cloneNode(true);call.className='ph';call.textContent='';fab.appendChild(call);}}
-   var links=document.createElement('div');links.className='pelcom-contact__links';links.id='pelcom-contact-links-'+index;links.hidden=true;
-   fab.querySelectorAll('a').forEach(function(a){if(a.classList.contains('tg')||/^(?:t\.me|telegram\.me|(?:www\.)?youtube\.com|youtu\.be)$/.test(a.hostname)){a.remove();return;}var label=a.classList.contains('wa')?'WhatsApp':a.href.indexOf('tel:')===0?'Позвонить':a.getAttribute('aria-label');var text=document.createElement('span');text.textContent=label||'Связаться';a.appendChild(text);links.appendChild(a);});
-   var toggle=document.createElement('button');toggle.type='button';toggle.className='pelcom-contact__toggle';toggle.textContent='Связаться';toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-controls',links.id);
-   function close(){links.hidden=true;toggle.setAttribute('aria-expanded','false');}
-   toggle.addEventListener('click',function(){var open=links.hidden;links.hidden=!open;toggle.setAttribute('aria-expanded',String(open));});
-   fab.appendChild(links);fab.appendChild(toggle);fab.classList.add('pelcom-contact');
+   fab.querySelectorAll('a').forEach(function(a){a.remove();});
+   var toggle=document.createElement('button');toggle.type='button';toggle.className='pelcom-contact__toggle';toggle.textContent='Связаться';
+   toggle.dataset.dialog='project';toggle.setAttribute('aria-haspopup','dialog');
+   var quote=document.querySelector('[data-quote-dialog]');if(quote&&quote.id)toggle.setAttribute('aria-controls',quote.id);
+   fab.appendChild(toggle);fab.classList.add('pelcom-contact');
    // Dock into a dedicated footer row; never cover policy or address text.
    var legal=document.querySelector('footer .footer-bottom,footer .png-footer-bottom,footer .ft-bottom');
    if(!legal){var policy=document.querySelector('footer a[href="/privacy/"],footer a[href="privacy.html"]');legal=policy&&policy.parentElement;}
@@ -36,10 +34,8 @@
       fab.style.setProperty('position','relative','important');
       fab.style.setProperty('right','auto','important');
       fab.style.setProperty('bottom','auto','important');
-      links.style.cssText='position:absolute;right:0;bottom:calc(100% + 12px);';
      }else{
       fab.style.removeProperty('position');fab.style.removeProperty('right');fab.style.removeProperty('bottom');
-      links.style.cssText='';
      }
     }
     function scheduleContact(){if(!pending){pending=true;requestAnimationFrame(positionContact);}}
@@ -50,8 +46,6 @@
     scheduleContact();
    }
 
-   document.addEventListener('click',function(e){if(!fab.contains(e.target))close();});
-   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!links.hidden){close();toggle.focus();}});
   });
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&header&&header.classList.contains('open')){header.classList.remove('open');if(burger){burger.setAttribute('aria-expanded','false');burger.focus();}}});
  }

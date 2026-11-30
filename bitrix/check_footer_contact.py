@@ -40,11 +40,28 @@ def check_page(page, base, path, width, height, screenshots=None):
 
     policy=page.locator('footer a[href*="privacy"]').first
     policy.click(trial=True)
+    start_url=page.url
     toggle.click()
-    assert toggle.get_attribute('aria-expanded')=='true'
-    assert widget.locator('.pelcom-contact__links').is_visible()
+    dialog=page.locator('[data-quote-dialog]')
+    assert dialog.evaluate('e=>e.open'),(path,width,'Связаться did not open application form')
+    assert page.url==start_url,(path,'unexpected navigation')
+    assert widget.locator('a[href^="tel:"]').count()==0,(path,'contact button still offers external call')
+    for name in ['name','phone','message','consent']:
+        assert dialog.locator('[name="'+name+'"]').is_visible(),(path,name)
+    assert dialog.locator('[name="name"]').get_attribute('required') is not None
+    assert dialog.locator('[name="phone"]').get_attribute('required') is not None
+    assert dialog.locator('[name="consent"]').get_attribute('required') is not None
+    dialog.locator('[name="name"]').fill('Проверка формы')
+    dialog.locator('[name="phone"]').fill('+7 999 123 45 67')
     page.keyboard.press('Escape')
-    assert toggle.get_attribute('aria-expanded')=='false'
+    assert not dialog.evaluate('e=>e.open')
+    toggle.click()
+    assert dialog.evaluate('e=>e.open')
+    if screenshots and width in (1366,390):
+        screenshots.mkdir(parents=True,exist_ok=True)
+        page.screenshot(path=str(screenshots/(path.strip('/').replace('/','-')+'-form-'+str(width)+'.png')))
+    dialog.locator('.dialog-close').click()
+    assert not dialog.evaluate('e=>e.open')
     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2'),(path,width)
     if screenshots and width in (1366,390):
         screenshots.mkdir(parents=True,exist_ok=True)
@@ -66,7 +83,7 @@ if __name__=='__main__':
         try:
             page=browser.new_page(reduced_motion='reduce')
             page.add_init_script("localStorage.setItem('pelcom_analytics_v1','declined')")
-            for path in args.path or ['/contacts/','/about/','/catalog/kiosk/standart/']:
+            for path in args.path or ['/catalog/','/contacts/','/about/','/catalog/kiosk/standart/']:
                 for width,height in VIEWPORTS:check_page(page,args.url,path,width,height,args.screenshots)
-                print('PASS:',path,'six viewport sizes, three scroll positions, policy clickable, contacts open/Escape',flush=True)
+                print('PASS:',path,'six viewport sizes, three scroll positions, policy clickable, application form opens, fields editable, Escape/reopen/close',flush=True)
         finally:browser.close()
