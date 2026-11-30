@@ -143,6 +143,7 @@
 .cookie button{flex-shrink:0;padding:10px 20px;background:var(--blue);color:#fff;border:none;border-radius:8px;font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;cursor:pointer;font-family:inherit}
 @media(max-width:560px){.cookie{flex-direction:column;align-items:flex-start;left:12px;right:84px;max-width:none;bottom:12px}}
 </style>
+<script src="/service-form.js?v=20261130-service" defer></script>
 </head>
 <body>
 
@@ -285,7 +286,7 @@
           <li class="dim">Обменный фонд</li>
           <li class="dim">Приоритетная линия 24/7</li>
         </ul>
-        <button class="btn-pkg" onclick="location.href='pelcom-landing.html#contact'">Подключить</button>
+        <button class="btn-pkg" type="button" data-service-plan="basic" aria-haspopup="dialog" aria-controls="dialog-project">Подключить</button>
       </div>
 
       <div class="pkg-card featured">
@@ -304,7 +305,7 @@
           <li>Подменное устройство на время ремонта</li>
           <li class="dim">SLA-гарантия с штрафами</li>
         </ul>
-        <button class="btn-pkg" onclick="location.href='pelcom-landing.html#contact'">Подключить</button>
+        <button class="btn-pkg" type="button" data-service-plan="standard" aria-haspopup="dialog" aria-controls="dialog-project">Подключить</button>
       </div>
 
       <div class="pkg-card">
@@ -322,7 +323,7 @@
           <li>Приоритетный заказ запчастей со склада</li>
           <li>Ежемесячная отчётность по инцидентам</li>
         </ul>
-        <button class="btn-pkg" onclick="location.href='pelcom-landing.html#contact'">Обсудить условия</button>
+        <button class="btn-pkg" type="button" data-service-plan="premium" aria-haspopup="dialog" aria-controls="dialog-project">Обсудить условия</button>
       </div>
 
     </div>
