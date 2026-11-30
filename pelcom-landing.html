@@ -50,6 +50,14 @@
 <style>
 .equipment-track { scroll-padding-inline: calc(2 * var(--u)); }
 </style>
+<style id="pelcom-home-header-fit">
+@media (min-width: 1330px) {
+  .header .wrap { gap: clamp(12px, 1.1vw, 24px); }
+  .header .brand { flex-shrink: 1; min-width: 135px; }
+  .header nav { gap: clamp(8px, .6vw, 14px); }
+  .header .header-actions { gap: clamp(10px, .8vw, 20px); }
+}
+</style>
 </head>
 <body>
 <header class="header" id="top">
