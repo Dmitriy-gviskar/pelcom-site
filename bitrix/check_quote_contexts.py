@@ -64,7 +64,9 @@ with sync_playwright() as pw:
    # Engineering and contract preparation have dedicated visible entry points.
    for path,selector,title,category in [('/', '[data-quote-kind=engineering]','Обсудить разработку оборудования','Инжиниринг — разработка оборудования'),('/service/','[data-quote-kind=service-contract]','Подготовить договор на обслуживание','Подготовка договора на сервисное обслуживание')]:
     page.goto(a.url+path,wait_until='networkidle');
-    if path=='/':page.locator('#engineering').screenshot(path=str(a.output/f'engineering-entry-{width}.png'))
+    if path=='/':
+     assert page.locator(selector).evaluate('n=>n.getBoundingClientRect().height>=44&&parseFloat(getComputedStyle(n).fontSize)>=16'),'Engineering CTA too small'
+     page.locator('#engineering').screenshot(path=str(a.output/f'engineering-entry-{width}.png'))
     page.locator(selector).click();d=check_open(path,title,category);d.screenshot(path=str(a.output/f'{"engineering" if path=="/" else "contract"}-{width}.png'));send(d,path,category);page.keyboard.press('Escape');general(path)
    # General inquiries on other pages and formerly inline onclick buttons remain local.
    for path in ['/contacts/','/partners/','/about/']:
