@@ -42,6 +42,7 @@ for file,doc in docs.items():
  categories.append(category)
 links={c['source']:c['url'] for c in categories};links.update({m['source']:m['url'] for m in models})
 fixed={'pelcom-landing.html':'/','products.html':'/catalog/','pelcom-rugged-tablet.html':'/catalog/rugged-tablet/','solutions.html':'/solutions/','software.html':'/software/','contacts.html':'/contacts/','privacy.html':'/privacy/','pelcom-about.html':'/about/','pelcom-service.html':'/service/','pelcom-partners.html':'/partners/','404.html':'/404/'}
+fixed.update({f'pelcom-{slug}.html':f'/catalog/{slug}/' for slug in ('medical-post','pre-trip-terminal','digital-medical-cabinet')})
 for filename in files:
  if filename in links:continue
  links[filename]=fixed.get(filename,'/'+filename.removeprefix('pelcom-').removesuffix('.html').replace('solution-','solutions/').replace('software-','software/')+'/')

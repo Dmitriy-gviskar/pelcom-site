@@ -79,9 +79,13 @@ def catalog_overview(body):
             tile.img.wrap(cutout)
             price_marker, count_marker = f'PELCOMCATPRICE-{slug}-END', f'PELCOMCATCOUNT-{slug}-END'
             copy = card_copy(fragment, tile.h3)
-            if slug != 'rugged-tablet':
+            if slug not in ('rugged-tablet', 'medical-post', 'pre-trip-terminal', 'digital-medical-cabinet'):
                 copy.append(price_marker)
                 copy.append(arrow_link(fragment, 'cat-arrow', count_marker))
+            if 'medical-card' in tile.get('class', []):
+                more = fragment.new_tag('span', attrs={'class': 'cat-arrow'})
+                more.string = 'Подробнее →'
+                copy.append(more)
             tile.select_one('.cat-card__body').replace_with(copy)
             replacements[price_marker] = f"<?=pelcomCatalogPriceMarkup($pelcomCategoryStats['{slug}']['price'] ?? null)?>"
             replacements[count_marker] = f"<?=pelcomCatalogCountLabel($pelcomCategoryStats['{slug}']['count'] ?? 0)?>"

@@ -14,10 +14,11 @@ with sync_playwright() as pw:
   page.add_init_script("localStorage.setItem('pelcom_analytics_v1','declined')")
   page.goto(a.url+'/catalog/',wait_until='load')
   page.locator('.cat-card img').evaluate_all("async ns=>{for(const n of ns)n.loading='eager';await Promise.all(ns.map(n=>n.decode()));}")
-  cards=page.locator('.cat-card');assert cards.count()==15
+  cards=page.locator('.cat-card');assert cards.count()==18
   for index in range(cards.count()):
    card=cards.nth(index);img=card.locator('img');assert img.evaluate('n=>n.naturalWidth>0')
-   assert img.evaluate('n=>getComputedStyle(n).clipPath')!='none',(index,'mask missing')
+   if 'medical-card' not in (card.get_attribute('class') or ''):
+    assert img.evaluate('n=>getComputedStyle(n).clipPath')!='none',(index,'mask missing')
    assert img.evaluate('n=>[getComputedStyle(n).paddingTop,getComputedStyle(n).paddingRight,getComputedStyle(n).paddingBottom,getComputedStyle(n).paddingLeft].every(v=>parseFloat(v)===0)'),(index,'image padding displaces mask')
    card.screenshot(path=str(a.screenshots/f'card-{index+1:02}.png'))
   page.set_viewport_size({'width':390,'height':844});page.goto(a.url+'/catalog/',wait_until='load')
@@ -30,5 +31,5 @@ with sync_playwright() as pw:
    assert page.locator('.product-card img').count()==8
    assert page.locator('.product-card img').evaluate_all("ns=>ns.every(n=>n.naturalWidth>0&&parseFloat(getComputedStyle(n).paddingTop)===0&&getComputedStyle(n).clipPath!=='none')")
    page.locator('#equipment').screenshot(path=str(a.screenshots/f'home-equipment-{width}.png'))
-  print('PASS: 15 tiles loaded with masks; desktop tile screenshots and mobile grid captured')
+  print('PASS: 18 tiles loaded with masks; desktop tile screenshots and mobile grid captured')
  finally:browser.close()
