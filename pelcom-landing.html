@@ -4,6 +4,21 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<!-- pelcom-home-reload: reset only an explicit reload, before the first home-page paint. -->
+<script id="pelcom-home-reload">
+(function () {
+  var navigation = performance.getEntriesByType('navigation')[0];
+  var reloading = navigation ? navigation.type === 'reload' : performance.navigation && performance.navigation.type === 1;
+  if (!reloading) return;
+  var previous = history.scrollRestoration;
+  history.scrollRestoration = 'manual';
+  if (location.hash) history.replaceState(history.state, '', location.pathname + location.search);
+  window.scrollTo({top: 0, left: 0, behavior: 'instant'});
+  window.addEventListener('pagehide', function () { history.scrollRestoration = previous; }, {once: true});
+})();
+</script>
+<link rel="preload" as="image" fetchpriority="high" href="/img/home-redesign/kiosk-lobby-presentation.jpg"/>
+
 <title>Pelcom — Интерактивное оборудование</title>
 <meta content="Pelcom — российский производитель интерактивного оборудования: сенсорные киоски, интерактивные панели, терминалы оплаты, электронная очередь, навигация и LED-экраны. В реестре Минпромторга." name="description"/>
 <link href="https://pelcom-tech.ru/" rel="canonical"/>
