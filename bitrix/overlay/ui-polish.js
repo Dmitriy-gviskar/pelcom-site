@@ -17,6 +17,7 @@
    toggle.dataset.dialog='project';toggle.setAttribute('aria-haspopup','dialog');
    var quote=document.querySelector('[data-quote-dialog]');if(quote&&quote.id)toggle.setAttribute('aria-controls',quote.id);
    fab.appendChild(toggle);fab.classList.add('pelcom-contact');
+   var syncPartnerContact=null;
    // Dock into a dedicated footer row; never cover policy or address text.
    var legal=document.querySelector('footer .footer-bottom,footer .png-footer-bottom,footer .ft-bottom');
    if(!legal){var policy=document.querySelector('footer a[href="/privacy/"],footer a[href="privacy.html"]');legal=policy&&policy.parentElement;}
@@ -37,6 +38,7 @@
      }else{
       fab.style.removeProperty('position');fab.style.removeProperty('right');fab.style.removeProperty('bottom');
      }
+     if(syncPartnerContact)syncPartnerContact();
     }
     function scheduleContact(){if(!pending){pending=true;requestAnimationFrame(positionContact);}}
     window.addEventListener('scroll',scheduleContact,{passive:true});
@@ -44,6 +46,22 @@
     if(window.ResizeObserver){var legalObserver=new ResizeObserver(scheduleContact);legalObserver.observe(legal);}
     if(document.fonts)document.fonts.ready.then(scheduleContact);
     scheduleContact();
+   }
+   // Suppress the floating action only where it would cover the inline form.
+   var partnerForm=document.querySelector('form[data-ok="partnerOk"]');
+   if(partnerForm){
+    syncPartnerContact=function(){
+     var rect=partnerForm.getBoundingClientRect(),floating=fab.getBoundingClientRect();
+     var overlaps=rect.width>0&&rect.height>0&&rect.left<floating.right&&rect.right>floating.left&&rect.top<floating.bottom&&rect.bottom>floating.top;
+     if(overlaps){fab.style.setProperty('visibility','hidden','important');fab.setAttribute('aria-hidden','true');}
+     else{fab.style.removeProperty('visibility');fab.removeAttribute('aria-hidden');}
+     fab.inert=overlaps;
+    };
+    if(window.IntersectionObserver)new IntersectionObserver(syncPartnerContact).observe(partnerForm);
+    if(window.ResizeObserver)new ResizeObserver(syncPartnerContact).observe(partnerForm);
+    if(!legal)window.addEventListener('scroll',syncPartnerContact,{passive:true});
+    window.addEventListener('resize',syncPartnerContact);
+    syncPartnerContact();
    }
 
   });

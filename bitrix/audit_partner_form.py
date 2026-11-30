@@ -78,7 +78,7 @@ with sync_playwright() as pw:
    if w<=390:
     page.evaluate("const r=document.querySelector('form[data-ok=partnerOk] [type=submit]').getBoundingClientRect();window.scrollBy({top:r.bottom-(innerHeight-16),behavior:'instant'});")
     page.wait_for_timeout(250)
-    overlap=page.evaluate("""()=>{const a=document.querySelector('form[data-ok=partnerOk] [type=submit]').getBoundingClientRect(),b=document.querySelector('.fab.pelcom-contact').getBoundingClientRect();return Math.max(0,Math.min(a.right,b.right)-Math.max(a.left,b.left))*Math.max(0,Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top));}""")
+    overlap=page.evaluate("""()=>{const a=document.querySelector('form[data-ok=partnerOk] [type=submit]').getBoundingClientRect(),widget=document.querySelector('.fab.pelcom-contact'),b=widget.getBoundingClientRect();if(getComputedStyle(widget).visibility==='hidden'||widget.inert)return 0;return Math.max(0,Math.min(a.right,b.right)-Math.max(a.left,b.left))*Math.max(0,Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top));}""")
     page.screenshot(path=str(a.output/f'overlap-{w}.png'))
    viewport={'width':w,'checks':checks,'phone_after_input':formatted,'metadata':metadata,'js_errors':errors,'horizontal_overflow':page.evaluate('document.documentElement.scrollWidth>innerWidth+1'),'intercepted_requests':len(state['requests']),'blocked_other':state['blocked_other'],'submit_widget_overlap_area':overlap}
    report['viewports'].append(viewport)

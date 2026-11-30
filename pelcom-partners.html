@@ -350,18 +350,18 @@
         </div>
       </div>
       <div class="fi">
-        <form data-lead data-ok="partnerOk" novalidate>
+        <form class="ym-hide-content" data-lead data-ok="partnerOk" novalidate>
           <div class="fl">
-            <div class="ff"><label>Имя и фамилия</label><input name="name" type="text" required placeholder="Иван Петров"/></div>
-            <div class="ff"><label>Телефон</label><input name="phone" type="tel" required placeholder="+7 (___) ___-__-__"/></div>
+            <div class="ff"><label>Имя и фамилия</label><input class="ym-disable-keys" name="name" type="text" required placeholder="Иван Петров"/></div>
+            <div class="ff"><label>Телефон</label><input class="ym-disable-keys" name="phone" type="tel" required placeholder="+7 (___) ___-__-__"/></div>
           </div>
-          <div class="ff"><label>Компания</label><input name="company" type="text" required placeholder="ООО «Ваша компания»"/></div>
-          <div class="ff"><label>E-mail</label><input name="email" type="email" placeholder="email@company.ru"/></div>
-          <div class="ff"><label>Регион работы</label><input name="region" type="text" placeholder="Москва, Московская область..."/></div>
+          <div class="ff"><label>Компания</label><input class="ym-disable-keys" name="company" type="text" required placeholder="ООО «Ваша компания»"/></div>
+          <div class="ff"><label>E-mail</label><input class="ym-disable-keys" name="email" type="email" placeholder="email@company.ru"/></div>
+          <div class="ff"><label>Регион работы</label><input class="ym-disable-keys" name="region" type="text" placeholder="Москва, Московская область..."/></div>
           <div class="ff"><label>Целевые отрасли</label>
-            <select name="industry"><option value="">Выберите основную отрасль</option><option>Банки и МФЦ</option><option>Медицина и здравоохранение</option><option>Государство и госзакупки</option><option>Образование</option><option>Ритейл и торговые центры</option><option>Промышленность</option><option>Гостиницы и деловые центры</option><option>Музеи и культура</option><option>Несколько отраслей</option></select>
+            <select class="ym-disable-keys" name="industry"><option value="">Выберите основную отрасль</option><option>Банки и МФЦ</option><option>Медицина и здравоохранение</option><option>Государство и госзакупки</option><option>Образование</option><option>Ритейл и торговые центры</option><option>Промышленность</option><option>Гостиницы и деловые центры</option><option>Музеи и культура</option><option>Несколько отраслей</option></select>
           </div>
-          <div class="ff"><label>Комментарий</label><textarea name="message" placeholder="Расскажите о вашей компании, опыте, планируемом объёме..."></textarea></div>
+          <div class="ff"><label>Комментарий</label><textarea class="ym-disable-keys" name="message" placeholder="Расскажите о вашей компании, опыте, планируемом объёме..."></textarea></div>
           <label class="consent"><input type="checkbox" name="consent" required/><span>Я согласен на обработку персональных данных на основании <a href="consent.html" target="_blank" rel="noopener">согласия</a>. <a href="privacy.html" target="_blank" rel="noopener">Политика обработки персональных данных</a></span></label>
           <button class="btn-form" type="submit">Отправить заявку</button>
         </form>

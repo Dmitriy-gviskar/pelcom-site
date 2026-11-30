@@ -49,7 +49,7 @@ function pelcomRewriteLinks(&$html): void {
         $anchor=preg_replace('~(href\s*=\s*)(["\'])/\2~i','$1$2/#contact$2',$m[0]);
         return preg_replace('~(href\s*=\s*)/(?=[\s>])~i','$1/#contact',$anchor);
     },$html);
-    $html=preg_replace('~(<script\b[^>]*src=["\']?)/lead\.js(?:\?[^"\' >]*)?~i','$1/lead.js?v=20261109-3',$html);
+    $html=preg_replace('~(<script\b[^>]*src=["\']?)/lead\.js(?:\?[^"\' >]*)?~i','$1/lead.js?v=20261130-partner',$html);
     // Hide only unfilled photo galleries; preserve sections with real media.
     $html=preg_replace_callback('~<section\b[^>]*>.*?</section>~is',static function($m) {
         $hasGallery=preg_match('~<div\b[^>]*class=["\'][^"\']*\bgl\b~i',$m[0]);

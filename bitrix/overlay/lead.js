@@ -17,8 +17,9 @@
 
   function collect(f){
     var d={};
-    new FormData(f).forEach(function(v,k){ d[k]=v; });
+    new FormData(f).forEach(function(v,k){ d[k]=typeof v === "string" ? v.trim() : v; });
     d.page=location.pathname;
+    d.form=f.getAttribute("data-ok") || "";
     return d;
   }
 
@@ -34,9 +35,14 @@
     if(f.dataset.pending) return;
     var hp=f.querySelector('input[name="_gotcha"]');
     if(hp && hp.value) return;                       // honeypot: бот заполнил — молча игнор
-    var phone=f.querySelector('[name="phone"]'), name=f.querySelector('[name="name"]');
-    if(phone) phone.setCustomValidity(phone.value.replace(/\D/g,"").length<7 ? "Укажите телефон: не менее 7 цифр" : "");
+    var phone=f.querySelector('[name="phone"]'), name=f.querySelector('[name="name"]'), company=f.querySelector('[name="company"]');
+    if(phone){
+      var value=phone.value.trim(),digits=value.replace(/\D/g,"");
+      var valid=/^\+?[0-9 ()\u00a0.\-]+$/.test(value) && digits.length>=7 && digits.length<=15 && value.length<=80;
+      phone.setCustomValidity(valid ? "" : "Укажите телефон: от 7 до 15 цифр, без букв");
+    }
     if(name) name.setCustomValidity(!name.value.trim() ? "Укажите имя" : "");
+    if(company && company.required) company.setCustomValidity(!company.value.trim() ? "Укажите компанию" : "");
     if(!f.checkValidity()){ var invalid=f.querySelector(":invalid"); showErr(f,invalid.validationMessage); f.reportValidity(); return; }
     var btn=f.querySelector('[type="submit"]'), label=btn?btn.textContent:"";
     f.dataset.pending="1";

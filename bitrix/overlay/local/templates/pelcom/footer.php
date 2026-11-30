@@ -8,7 +8,7 @@ if ($pelcomInterior ?? false) {
 if ($pelcomPngShell ?? false) {
     echo pelcomPngFooter($page);
     require __DIR__.'/parts/quote-dialog.php';
-    echo '<script src="/lead.js?v=20261127" defer></script>';
+    echo '<script src="/lead.js?v=20261130-partner" defer></script>';
     echo '<script src="/quote-dialog.js?v=20261127" defer></script>';
     echo '<script src="/png-shell.js?v=20261127" defer></script>';
 } elseif ($pelcomInterior ?? false) {
@@ -27,4 +27,4 @@ if ($pelcomPngShell ?? false) {
     </div>
 </aside>
 <script src="/pelcom-analytics.js?v=2" defer></script>
-<script src="/ui-polish.js?v=20261130-form" defer></script></body></html>
+<script src="/ui-polish.js?v=20261130-partner" defer></script></body></html>
