@@ -19,6 +19,37 @@
    function close(){links.hidden=true;toggle.setAttribute('aria-expanded','false');}
    toggle.addEventListener('click',function(){var open=links.hidden;links.hidden=!open;toggle.setAttribute('aria-expanded',String(open));});
    fab.appendChild(links);fab.appendChild(toggle);fab.classList.add('pelcom-contact');
+   // Dock into a dedicated footer row; never cover policy or address text.
+   var legal=document.querySelector('footer .footer-bottom,footer .png-footer-bottom,footer .ft-bottom');
+   if(!legal){var policy=document.querySelector('footer a[href="/privacy/"],footer a[href="privacy.html"]');legal=policy&&policy.parentElement;}
+   if(legal){
+    var slot=document.createElement('div');slot.className='pelcom-contact-footer-slot';
+    slot.style.cssText='display:flex;justify-content:flex-end;flex:0 0 100%;width:100%;padding-top:16px;min-height:64px;';
+    legal.style.flexWrap='wrap';legal.appendChild(slot);
+    var pending=false;
+    function positionContact(){
+     pending=false;
+     var row=legal.getBoundingClientRect();
+     var docked=row.top<innerHeight&&row.bottom>0;
+     if(docked){
+      if(fab.parentElement!==slot)slot.appendChild(fab);
+      fab.style.setProperty('position','relative','important');
+      fab.style.setProperty('right','auto','important');
+      fab.style.setProperty('bottom','auto','important');
+      links.style.cssText='position:absolute;right:0;bottom:calc(100% + 12px);';
+     }else{
+      fab.style.removeProperty('position');fab.style.removeProperty('right');fab.style.removeProperty('bottom');
+      links.style.cssText='';
+     }
+    }
+    function scheduleContact(){if(!pending){pending=true;requestAnimationFrame(positionContact);}}
+    window.addEventListener('scroll',scheduleContact,{passive:true});
+    window.addEventListener('resize',scheduleContact);
+    if(window.ResizeObserver){var legalObserver=new ResizeObserver(scheduleContact);legalObserver.observe(legal);}
+    if(document.fonts)document.fonts.ready.then(scheduleContact);
+    scheduleContact();
+   }
+
    document.addEventListener('click',function(e){if(!fab.contains(e.target))close();});
    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!links.hidden){close();toggle.focus();}});
   });
