@@ -56,7 +56,7 @@ with sync_playwright() as pw:
    mode['route'].fulfill(status=200,content_type='application/json',body='{"ok":true}');page.wait_for_function('()=>!document.querySelector("#lpOk").hidden');page.keyboard.press('Escape')
    # General inquiry must not inherit the service tariff after success.
    mode['value']='success';page.locator('.pelcom-contact-trigger').click() if page.locator('.pelcom-contact-trigger').count() else page.locator('[data-dialog=project]:visible').last.click()
-   assert dialog.is_visible();assert dialog.locator('h2').inner_text()=='Запросить КП';assert dialog.locator('[data-service-plan-summary]').is_hidden();assert form.locator('[name=category]').input_value()==''
+   assert dialog.is_visible();assert dialog.locator('h2').inner_text()=='Связаться с Pelcom';assert dialog.locator('[data-service-plan-summary]').is_hidden();assert form.locator('[name=category]').input_value()==''
    fill();submit.click();page.wait_for_function('()=>!document.querySelector("#lpOk").hidden');assert captured[-1]['category']==''
    assert page.url==a.url+'/service/' and not errors,errors
    context.close()

@@ -153,7 +153,7 @@ def check_page(browser, url, route_path, exceptions, source=None, page_file=None
             responses = {}
             page.on("response", lambda response: track_image_response(responses, response))
             response = page.goto(url, wait_until="load", timeout=20000)
-            if not response or not response.ok:
+            if not response or not (response.ok or (route_path == "/404/" and response.status == 404)):
                 raise ValueError(f"страница не загрузилась: {url}")
             layouts = page.evaluate(MEASURE_IMAGES)
             if route_path == "/" and page_file in (None, "pelcom-landing.html") and not layouts:

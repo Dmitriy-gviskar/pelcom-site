@@ -9,7 +9,7 @@ if ($pelcomPngShell ?? false) {
     echo pelcomPngFooter($page);
     require __DIR__.'/parts/quote-dialog.php';
     echo '<script src="/lead.js?v=20261130-partner" defer></script>';
-    echo '<script src="/quote-dialog.js?v=20261127" defer></script>';
+    echo '<script src="/quote-dialog.js?v=20261130-context" defer></script>';
     echo '<script src="/png-shell.js?v=20261127" defer></script>';
 } elseif ($pelcomInterior ?? false) {
     ob_start();
