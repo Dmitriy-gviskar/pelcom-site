@@ -21,13 +21,16 @@ $canonical=$origin.(parse_url($_SERVER['REQUEST_URI'],PHP_URL_PATH) ?: '/');
 <meta property="og:type" content="website"><meta property="og:site_name" content="Pelcom"><meta property="og:locale" content="ru_RU">
 <meta property="og:title" content="<?php $APPLICATION->AddBufferContent(static function() use ($APPLICATION) { return htmlspecialcharsbx($APPLICATION->GetTitle()); }); ?>">
 <meta property="og:description" content="<?php $APPLICATION->AddBufferContent(static function() use ($APPLICATION) { return htmlspecialcharsbx($APPLICATION->GetPageProperty('description')); }); ?>">
-<meta property="og:url" content="<?=htmlspecialcharsbx($canonical)?>"><meta property="og:image" content="<?=htmlspecialcharsbx($origin)?>/og-image.png">
+<meta property="og:url" content="<?=htmlspecialcharsbx($canonical)?>"><meta property="og:image" content="<?=htmlspecialcharsbx($origin)?>/pelcom-share-20261202.png">
+<meta property="og:image:width" content="1672"><meta property="og:image:height" content="941"><meta property="og:image:type" content="image/png"><meta property="og:image:alt" content="Логотип Pelcom"><meta name="twitter:image" content="<?=htmlspecialcharsbx($origin)?>/pelcom-share-20261202.png">
 <meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="<?=htmlspecialcharsbx($canonical)?>">
 <?php $APPLICATION->ShowHead();
 // pelcom-favicon-head: page fragments must not override the shared versioned icons.
 ob_start();
 require __DIR__.'/parts/'.$page.'-head.php';
 $pelcomHead = ob_get_clean();
+// Keep legacy structured data in page fragments consistent with the shared preview.
+$pelcomHead = str_replace('/og-image.png', '/pelcom-share-20261202.png', $pelcomHead);
 echo preg_replace('~<link\b(?=[^>]*\brel\s*=\s*(?:["\'](?:icon|shortcut icon|apple-touch-icon)["\']|(?:icon|apple-touch-icon)(?=[\s>])))[^>]*>~i', '', $pelcomHead);
 ?>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20261130">
