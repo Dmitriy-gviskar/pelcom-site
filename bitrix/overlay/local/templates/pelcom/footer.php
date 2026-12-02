@@ -26,5 +26,6 @@ if ($pelcomPngShell ?? false) {
         <button type="button" data-analytics-choice="accepted">Разрешить аналитику</button>
     </div>
 </aside>
+<script src="/product-photo-export.js?v=20261202-bg" defer></script>
 <script src="/pelcom-analytics.js?v=2" defer></script>
 <script src="/ui-polish.js?v=20261130-partner" defer></script></body></html>

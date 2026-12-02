@@ -34,19 +34,27 @@ async () => {
   });
   for (const img of visible) img.loading = 'eager';
   await Promise.all(visible.map(img => img.decode().catch(() => {})));
-  return visible.flatMap(img => {
-    const rect = img.getBoundingClientRect();
-    const loaded = img.naturalWidth > 0;
-    if (loaded && (!rect.width || !rect.height)) return [];
-    return [{
-      url: img.currentSrc || img.src,
-      loaded,
-      width: rect.width,
-      height: rect.height,
-      fit: getComputedStyle(img).objectFit,
-      footer: Boolean(img.closest('footer')),
-    }];
-  });
+  // Masked photos may finish PNG encoding just after the source decode.
+  if (document.querySelector('script[src*="product-photo-export.js"]')) {
+    for (let i=0; i<150 && visible.some(n=>getComputedStyle(n).clipPath.startsWith('polygon(')&&!n.currentSrc.startsWith('blob:')); i++) {
+      await new Promise(resolve=>setTimeout(resolve,100));
+    }
+  }
+  const layouts=[];
+  for (const img of visible) {
+    const rect=img.getBoundingClientRect();
+    const loaded=img.naturalWidth>0;
+    if (loaded && (!rect.width || !rect.height)) continue;
+    const url=img.currentSrc||img.src;
+    let inline=null;
+    if (url.startsWith('blob:')) {
+      const blob=await (await fetch(url)).blob();
+      inline=await new Promise(resolve=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.readAsDataURL(blob)});
+    }
+    layouts.push({url,inline,sourceURL:img.dataset.exportPhotoSource||null,loaded,width:rect.width,height:rect.height,
+      fit:getComputedStyle(img).objectFit,footer:Boolean(img.closest('footer'))});
+  }
+  return layouts;
 }
 """
 
@@ -161,12 +169,12 @@ def check_page(browser, url, route_path, exceptions, source=None, page_file=None
             checked = legacy = 0
             for layout in layouts:
                 image_url = layout["url"]
-                path = urlsplit(image_url).path
+                path = urlsplit(layout.get("sourceURL") or image_url).path
                 label = path if not image_url.startswith("data:") else "встроенное изображение"
                 try:
                     if not layout["loaded"]:
                         raise ValueError("изображение не загрузилось")
-                    raster = read_raster(responses, image_url)
+                    raster = read_raster(responses, layout.get("inline") or image_url)
                     if raster is None:
                         continue
                 except (OSError, ValueError, BrowserError) as exc:
@@ -181,7 +189,14 @@ def check_page(browser, url, route_path, exceptions, source=None, page_file=None
                 if old is None and layout["footer"]:
                     old = exceptions["shared_footer"].get(path)
                 limit = old["max_pixels"].get(str(width)) if old else None
-                if (limit and raster.digest == old["sha256"]
+                exception_digest = raster.digest
+                if old and layout.get("sourceURL") and layout.get("inline"):
+                    original_raster = read_raster(responses, layout["sourceURL"])
+                    # A transparent rendering may inherit only the same source's
+                    # existing exception, with unchanged pixel dimensions.
+                    if original_raster and (raster.width, raster.height) == (original_raster.width, original_raster.height):
+                        exception_digest = original_raster.digest
+                if (limit and exception_digest == old["sha256"]
                         and required_w <= limit[0] + ROUNDING_PIXELS
                         and required_h <= limit[1] + ROUNDING_PIXELS):
                     legacy += 1
